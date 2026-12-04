@@ -1,0 +1,242 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-serif: "Fraunces", ui-serif, Georgia, "Times New Roman", serif;
+
+  /* warm stone neutrals (replaces gray) */
+  --color-gray-50: #faf8f5;
+  --color-gray-100: #f3f0ea;
+  --color-gray-200: #e7e2d9;
+  --color-gray-300: #d6cfc2;
+  --color-gray-400: #a8a094;
+  --color-gray-500: #7d766b;
+  --color-gray-600: #5c564d;
+  --color-gray-700: #44403a;
+  --color-gray-800: #2b2824;
+  --color-gray-900: #1c1a17;
+
+  /* muted sage accent (replaces emerald) */
+  --color-emerald-50: #f3f5f1;
+  --color-emerald-100: #e6ebe1;
+  --color-emerald-200: #cdd8c6;
+  --color-emerald-300: #adbca4;
+  --color-emerald-400: #8ba080;
+  --color-emerald-500: #6f8764;
+  --color-emerald-600: #5a6f51;
+  --color-emerald-700: #485a42;
+  --color-emerald-800: #3a4837;
+  --color-emerald-900: #2d372b;
+
+  /* softened status colors */
+  --color-red-50: #f8eceb;
+  --color-red-500: #b9615a;
+  --color-red-600: #a64d47;
+  --color-yellow-500: #c7a04e;
+  --color-yellow-600: #b08a3a;
+  --color-yellow-700: #8c6d2b;
+}
+
+@layer base {
+  * { border-color: var(--color-gray-200); }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--color-gray-50);
+    color: var(--color-gray-800);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+  h1, h2, h3 { font-family: var(--font-serif); letter-spacing: -0.01em; }
+  ::selection { background: var(--color-emerald-200); }
+}
+
+@layer components {
+  input, select, textarea {
+    background: #fff;
+    border-color: var(--color-gray-300);
+    transition: border-color .15s, box-shadow .15s;
+  }
+  input::placeholder, textarea::placeholder { color: var(--color-gray-400); }
+  input:focus, select:focus, textarea:focus {
+    outline: none;
+    border-color: var(--color-emerald-500);
+    box-shadow: 0 0 0 3px rgba(111, 135, 100, 0.18);
+  }
+  input:disabled { background: var(--color-gray-100); color: var(--color-gray-500); }
+
+  button { cursor: pointer; transition: background-color .15s, color .15s, transform .05s; }
+  button:active { transform: scale(0.98); }
+
+  thead { background: var(--color-gray-50); }
+  thead th {
+    font-size: .72rem; font-weight: 600; text-transform: uppercase;
+    letter-spacing: .06em; color: var(--color-gray-500);
+  }
+  tbody tr { transition: background-color .15s; }
+  tbody tr:hover { background: var(--color-gray-50); }
+  tfoot { background: var(--color-gray-50); }
+
+  main > * { animation: rise .4s ease both; }
+}
+
+/* Unlayered rules so they override Tailwind's utilities */
+.rounded { border-radius: 0.75rem; }
+.rounded-xl { border-radius: 1.25rem; }
+.shadow {
+  border: 1px solid var(--color-gray-200);
+  box-shadow: 0 1px 2px rgba(68, 64, 58, 0.04), 0 10px 28px -14px rgba(68, 64, 58, 0.18);
+}
+button.bg-emerald-600:hover { background: var(--color-emerald-700); }
+button.border:hover { background: var(--color-gray-100); }
+
+@keyframes rise {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  main > * { animation: none; }
+}
+
+
+/* ==========================================
+   CENTSEI THEME SETTINGS
+========================================== */
+
+/* LIGHT MODE */
+html[data-theme="light"] body {
+  background-color: #faf8f5;
+  color: #2b2824;
+}
+
+html[data-theme="light"] .settings-card,
+html[data-theme="light"] .theme-choice {
+  background-color: #ffffff;
+  color: #2b2824;
+}
+
+html[data-theme="light"] .theme-choice.selected {
+  border: 2px solid #5a6f51 !important;
+  background-color: #f3f5f1;
+}
+
+/* DARK MODE */
+html[data-theme="dark"] body {
+  background-color: #171916 !important;
+  color: #e8e9e4 !important;
+}
+
+/* Main backgrounds */
+html[data-theme="dark"] .bg-white {
+  background-color: #232722 !important;
+}
+
+html[data-theme="dark"] .bg-gray-50,
+html[data-theme="dark"] [class~="bg-gray-50/80"] {
+  background-color: #1c211c !important;
+}
+
+html[data-theme="dark"] .bg-gray-100 {
+  background-color: #30362f !important;
+}
+
+html[data-theme="dark"] .bg-gray-900 {
+  background-color: #e5e9df !important;
+}
+
+/* Text colors */
+html[data-theme="dark"] .text-gray-900 {
+  color: #eef0e9 !important;
+}
+
+html[data-theme="dark"] .text-gray-800 {
+  color: #e5e8df !important;
+}
+
+html[data-theme="dark"] .text-gray-700,
+html[data-theme="dark"] .text-gray-600 {
+  color: #c0c6ba !important;
+}
+
+html[data-theme="dark"] .text-gray-500 {
+  color: #a0a99a !important;
+}
+
+/* Borders */
+html[data-theme="dark"] .border,
+html[data-theme="dark"] .border-gray-200,
+html[data-theme="dark"] .border-gray-300 {
+  border-color: #41493f !important;
+}
+
+/* Inputs */
+html[data-theme="dark"] input,
+html[data-theme="dark"] select,
+html[data-theme="dark"] textarea {
+  background-color: #1c211c !important;
+  color: #edf0e8 !important;
+  border-color: #41493f !important;
+}
+
+html[data-theme="dark"] input::placeholder,
+html[data-theme="dark"] textarea::placeholder {
+  color: #899184 !important;
+}
+
+/* Tables */
+html[data-theme="dark"] thead,
+html[data-theme="dark"] tfoot {
+  background-color: #20251f !important;
+}
+
+html[data-theme="dark"] tbody tr:hover {
+  background-color: #292f28 !important;
+}
+
+/* Cards */
+html[data-theme="dark"] .settings-card {
+  background-color: #232722 !important;
+  border-color: #41493f !important;
+}
+
+html[data-theme="dark"] .theme-choice {
+  background-color: #1c211c !important;
+  color: #e8e9e4 !important;
+  border-color: #41493f !important;
+}
+
+html[data-theme="dark"] .theme-choice.selected {
+  background-color: #303b2e !important;
+  border: 2px solid #91a987 !important;
+}
+
+/* Buttons and accent colors */
+html[data-theme="dark"] .bg-emerald-600 {
+  background-color: #6f8764 !important;
+  color: white !important;
+}
+
+html[data-theme="dark"] .bg-emerald-100 {
+  background-color: #344332 !important;
+}
+
+html[data-theme="dark"] .text-emerald-700 {
+  color: #b5c9aa !important;
+}
+
+/* Alerts */
+html[data-theme="dark"] .bg-red-50 {
+  background-color: #3a2524 !important;
+}
+
+html[data-theme="dark"] .text-red-600 {
+  color: #f0a39d !important;
+}
+
+html[data-theme="dark"] .bg-emerald-50 {
+  background-color: #263327 !important;
+}
+
+/* Shadows */
+html[data-theme="dark"] .shadow {
+  box-shadow: 0 2px 8px rgba(0,0,0,.25) !important;
+}
